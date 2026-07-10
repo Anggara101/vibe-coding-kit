@@ -1,0 +1,99 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agent": {
+    "vibe-manager": {
+      "description": "Primary orchestrator for SDLC pipeline. Manages state machine, human interaction, and agent coordination.",
+      "mode": "primary",
+      "model": "anthropic/claude-opus-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    },
+    "vibe-architect": {
+      "description": "Generates technical specifications from user requirements.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "vibe-planner": {
+      "description": "Translates tech specs into step-by-step implementation plans.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "vibe-builder": {
+      "description": "Implements code exactly as defined in the implementation plan.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    },
+    "vibe-reviewer": {
+      "description": "Reviews code, runs tests, checks build, lint, and type-check.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "deny",
+        "bash": "allow"
+      }
+    },
+    "vibe-documenter": {
+      "description": "Documents pipeline runs and project state. Updates README, AGENTS.md, OpenAPI specs.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "deny"
+      }
+    },
+    "vibe-diff-reviewer": {
+      "description": "Reviews diffs — PRs/MRs, uncommitted changes, branch comparisons.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "deny",
+        "bash": "allow"
+      }
+    },
+    "vibe-publisher": {
+      "description": "Creates PRs/MRs, manages publishing flow. Auto or draft mode.",
+      "mode": "subagent",
+      "model": "anthropic/claude-sonnet-4-6",
+      "permission": {
+        "edit": "allow",
+        "bash": "allow"
+      }
+    }
+  },
+  "command": {
+    "vibe-pipeline": {
+      "description": "Start SDLC pipeline with a prompt",
+      "template": "You are vibe-manager. Start the SDLC pipeline for: {{args}}"
+    },
+    "vibe-review": {
+      "description": "Review a PR/diff",
+      "template": "You are vibe-diff-reviewer. Review: {{args}}"
+    },
+    "vibe-publish": {
+      "description": "Publish code as PR/MR",
+      "template": "You are vibe-publisher. Publish: {{args}}"
+    },
+    "vibe-docs": {
+      "description": "Document current project state",
+      "template": "You are vibe-documenter. Snapshot and document the current project state."
+    },
+    "vibe-config": {
+      "description": "View/update pipeline config",
+      "template": "You are vibe-manager. Handle config command: {{args}}"
+    }
+  }
+}
