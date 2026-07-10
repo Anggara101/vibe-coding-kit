@@ -1,7 +1,6 @@
 ---
 description: Reviews diffs — PRs/MRs, uncommitted changes, branch comparisons.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
   edit: deny
   bash: allow

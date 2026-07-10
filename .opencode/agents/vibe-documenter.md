@@ -1,7 +1,6 @@
 ---
 description: Documents pipeline runs and project state. Updates README, AGENTS.md, OpenAPI specs.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
   edit: allow
   bash: deny

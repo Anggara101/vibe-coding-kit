@@ -1,7 +1,6 @@
 ---
 description: Creates PRs/MRs, manages publishing flow. Auto or draft mode.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
   edit: allow
   bash: allow

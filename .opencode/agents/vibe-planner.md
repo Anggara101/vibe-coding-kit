@@ -1,9 +1,8 @@
 ---
 description: Translates tech specs into step-by-step implementation plans.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
-  edit: deny
+  edit: allow
   bash: deny
 ---
 

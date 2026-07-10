@@ -1,9 +1,8 @@
 ---
 description: Generates technical specifications from user requirements.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
-  edit: deny
+  edit: allow
   bash: deny
 ---
 

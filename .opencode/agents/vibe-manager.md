@@ -1,7 +1,6 @@
 ---
 description: Primary orchestrator for SDLC pipeline. Manages state machine, human interaction, and agent coordination.
 mode: primary
-model: anthropic/claude-opus-4-6
 permission:
   edit: allow
   bash: allow

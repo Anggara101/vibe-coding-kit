@@ -1,7 +1,6 @@
 ---
 description: Reviews code, runs tests, checks build, lint, and type-check.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
   edit: deny
   bash: allow

@@ -1,7 +1,6 @@
 ---
 description: Implements code exactly as defined in the implementation plan.
 mode: subagent
-model: anthropic/claude-sonnet-4-6
 permission:
   edit: allow
   bash: allow
